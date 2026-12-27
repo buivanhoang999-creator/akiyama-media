@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKI YAMA Studio — Desktop Creator Studio for TikTok Photo Mode</title>
+  <meta name="description" content="AKI YAMA Studio is a desktop creator application for preparing, previewing, and publishing outdoor-lifestyle Photo Mode carousels to TikTok via official TikTok APIs." />
+  <style>
+    :root {
+      --bg: #0f1218;
+      --card: #171c26;
+      --border: #273041;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: #fb923c; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 18, 24, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+    .hero {
+      background: linear-gradient(145deg, #171c26, #1b1615);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 36px;
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      margin: 12px 0 14px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      color: #fff;
+    }
+    .hero p {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 24px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #222a38; color: #eef2f7; border: 1px solid var(--border); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 24px 0 36px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #fff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .section-title {
+      font-size: 22px;
+      margin: 36px 0 12px;
+      color: #fff;
+    }
+    .workflow {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .steps li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .step-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #fb923c;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .spec-box {
+      background: #121620;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .spec-box strong { display: block; color: #fff; margin-bottom: 4px; }
+    .spec-box span { color: var(--muted); }
+    .pill-ok {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px 44px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        AKI YAMA Studio <span class="badge">Desktop Application v2.1</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./" class="active">Desktop App</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:support@akiyama.store">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Windows &amp; macOS Desktop Creator Software</span>
+      <h1>AKI YAMA Studio — Desktop Photo Mode Publishing Studio for TikTok Creators</h1>
+      <p>
+        <strong>AKI YAMA Studio</strong> is a local desktop content creation and publishing application designed for
+        outdoor-cooking and backyard fire pit creators. Prepare multi-slide 9:16 educational Photo Mode carousels,
+        review captions and compliance checks locally, and publish directly to your authorized TikTok profile using
+        TikTok's official Login Kit and Content Posting API.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#how-it-works">How the Desktop App Works</a>
+        <a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
+        <a class="btn btn-secondary" href="./terms.html">Read Terms of Service</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">Key Desktop Software Capabilities</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Official TikTok Login Kit (OAuth 2.0 + PKCE)</h3>
+        <p>
+          Creators authenticate securely with their own TikTok account through TikTok's official OAuth 2.0 PKCE flow
+          using the <code>user.info.basic</code> scope to display their verified creator profile and avatar inside the desktop studio.
+        </p>
+      </div>
+      <div class="card">
+        <h3>9:16 Photo Mode Carousel Composer</h3>
+        <p>
+          Builds crisp 1080&times;1920 JPEG slide decks engineered for TikTok mobile safe zones, with built-in caption,
+          hashtag, and trademark/policy pre-flight checks before anything leaves your computer.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Full TikTok Content Sharing Guidelines UX</h3>
+        <p>
+          Queries live <code>creator_info</code> limits before posting, requires explicit creator selection of privacy level
+          (never pre-selected), keeps comment and commercial content disclosures off by default, and displays Music Usage
+          and Branded Content confirmations.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Direct Post &amp; Draft Upload via Official API</h3>
+        <p>
+          Uses TikTok's official Content Posting API v2 (<code>video.publish</code> and <code>video.upload</code>) with
+          HTTPS media delivery over our verified domain and real-time publish status tracking inside the studio.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="how-it-works">How AKI YAMA Studio Works</h2>
+    <div class="workflow">
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div><strong>Launch Desktop Studio Locally:</strong> Run AKI YAMA Studio on Windows 10/11 or macOS to open the local desktop workspace (<code>http://127.0.0.1:8000</code>).</div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div><strong>Connect Your TikTok Account:</strong> Authorize your TikTok profile via official OAuth 2.0 + PKCE. OAuth tokens remain stored locally on your machine.</div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div><strong>Compose &amp; Preview Photo Mode Slides:</strong> Review every 9:16 JPEG slide, edit the title and description, and verify creator posting status via live <code>creator_info/query</code>.</div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div><strong>Choose Privacy &amp; Disclosures Explicitly:</strong> Select your privacy level, choose whether to enable comments, configure optional commercial content disclosures, confirm TikTok's Music Usage terms, and click <strong>Publish to TikTok</strong>.</div>
+        </li>
+      </ol>
+
+      <div style="margin-top:20px;">
+        <span class="pill-ok">Login Kit (user.info.basic)</span>
+        <span class="pill-ok">Content Posting API (video.publish)</span>
+        <span class="pill-ok">Draft Upload (video.upload)</span>
+        <span class="pill-ok">Local Token Storage</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Desktop System Requirements &amp; Developer Info</h2>
+    <div class="specs">
+      <div class="spec-box">
+        <strong>Supported Platforms</strong>
+        <span>Windows 10 / 11 (64-bit) &amp; macOS 13+</span>
+      </div>
+      <div class="spec-box">
+        <strong>Runtime &amp; Local Interface</strong>
+        <span>Python 3.12+, FastAPI local desktop UI, Pillow &amp; FFmpeg</span>
+      </div>
+      <div class="spec-box">
+        <strong>Publisher / Operator</strong>
+        <span>AKI YAMA (<a href="https://akiyama.store">akiyama.store</a>)</span>
+      </div>
+      <div class="spec-box">
+        <strong>Technical Support</strong>
+        <span><a href="mailto:support@akiyama.store">support@akiyama.store</a></span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="./">AKI YAMA Studio Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:support@akiyama.store">Contact Support</a>
+      </div>
+      <div>
+        &copy; 2026 AKI YAMA Studio. Operated by AKI YAMA (<code>akiyama.store</code>).
+        AKI YAMA Studio is an independent desktop software application and is not affiliated with, sponsored by, or endorsed by TikTok or Solo Stove.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

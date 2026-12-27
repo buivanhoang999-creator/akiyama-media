@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — AKI YAMA Studio</title>
+  <meta name="description" content="Official Privacy Policy for AKI YAMA Studio desktop creator application and TikTok API integration." />
+  <style>
+    :root {
+      --bg: #0f1218;
+      --card: #171c26;
+      --border: #273041;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #fb923c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 18, 24, 0.94);
+    }
+    .nav {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: #fff; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a.active, .nav-links a:hover { color: #fff; }
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    .doc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    h1 { margin: 0 0 8px; font-size: 32px; color: #fff; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 20px;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: #cfd8e6; font-size: 15px; }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    code {
+      background: #10141d;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #fed7aa;
+    }
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">AKI YAMA Studio</div>
+      <nav class="nav-links" aria-label="Legal navigation">
+        <a href="./">Desktop App</a>
+        <a href="./privacy.html" class="active">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:support@akiyama.store">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="doc">
+      <h1>Privacy Policy for AKI YAMA Studio</h1>
+      <div class="meta">
+        <strong>Effective Date:</strong> December 27, 2026 &nbsp;|&nbsp;
+        <strong>Last Updated:</strong> December 27, 2026 &nbsp;|&nbsp;
+        <strong>Operator:</strong> AKI YAMA (<code>akiyama.store</code>)
+      </div>
+
+      <p>
+        This Privacy Policy explains how <strong>AKI YAMA Studio</strong> ("the App", "we", "us", or "our") collects,
+        uses, stores, and protects information when you use the AKI YAMA Studio desktop software application
+        (<code>https://media.akiyama.store/studio/</code>) and connect your TikTok account via TikTok's official
+        Login Kit and Content Posting API.
+      </p>
+
+      <h2>1. Information We Access and Collect</h2>
+      <p>
+        AKI YAMA Studio is a local desktop application. We request only the minimum TikTok permissions required to
+        provide the publishing features you explicitly initiate:
+      </p>
+      <ul>
+        <li>
+          <strong>Basic TikTok Profile Data (<code>user.info.basic</code>):</strong> Your TikTok <code>open_id</code>,
+          display name, username, and avatar URL so the desktop interface can display which TikTok creator account is connected.
+        </li>
+        <li>
+          <strong>Creator Posting Configuration &amp; Publishing Data (<code>video.publish</code>, <code>video.upload</code>):</strong>
+          Live posting eligibility and privacy options returned by TikTok's <code>/v2/post/publish/creator_info/query/</code>
+          endpoint, your chosen post settings (privacy level, comment toggle, commercial content disclosure), the Photo Mode
+          JPEG images and caption/description you select to publish, and the resulting TikTok <code>publish_id</code> status.
+        </li>
+        <li>
+          <strong>OAuth Credentials:</strong> OAuth 2.0 access tokens, refresh tokens, and token expiration timestamps issued
+          by TikTok after you complete authorization. <strong>We never collect, see, or store your TikTok password.</strong>
+        </li>
+      </ul>
+
+      <h2>2. How We Use Your Information</h2>
+      <p>We use the information described above strictly to operate AKI YAMA Studio as directed by you:</p>
+      <ul>
+        <li>To authenticate your TikTok account securely using OAuth 2.0 with PKCE.</li>
+        <li>To display your verified creator display name, avatar, and permitted privacy choices inside the desktop studio before publishing.</li>
+        <li>To prepare, stage, and publish your creator-approved Photo Mode carousels or drafts to TikTok through TikTok's official Content Posting API v2.</li>
+        <li>To display real-time publish status updates and prevent duplicate submissions.</li>
+      </ul>
+      <p>
+        We do <strong>not</strong> use TikTok data for advertising profiling, analytics brokering, AI model training, or
+        any purpose unrelated to publishing your own approved content.
+      </p>
+
+      <h2>3. Local Storage, Temporary Media Staging &amp; Security</h2>
+      <ul>
+        <li>
+          <strong>Local Desktop Storage:</strong> Your OAuth tokens, content drafts, and publishing logs are stored locally
+          on your own computer inside your local AKI YAMA Studio installation directory. We do not operate a central user
+          tracking database of creator tokens.
+        </li>
+        <li>
+          <strong>Temporary HTTPS Media Staging:</strong> Because TikTok's Photo Mode API ingests images via verified HTTPS
+          URLs (<code>PULL_FROM_URL</code>), JPEG slides you choose to publish are temporarily hosted over HTTPS at
+          <code>https://media.akiyama.store/tiktok/</code> solely so TikTok's servers can fetch them. Staged slide folders
+          are automatically pruned within 30 days.
+        </li>
+        <li>
+          <strong>Security Controls:</strong> All API requests to TikTok use HTTPS/TLS, OAuth tokens are redacted from
+          application logs, and local dashboard endpoints enforce loopback-only access and host-header validation.
+        </li>
+      </ul>
+
+      <h2>4. Data Sharing and Disclosure</h2>
+      <p>
+        <strong>We never sell, rent, or trade your personal information or TikTok data.</strong> Information is transmitted
+        only to TikTok's official API servers (<code>open.tiktokapis.com</code>) when you authenticate, query creator info,
+        or click Publish, and to our static HTTPS media host (<code>media.akiyama.store</code>) solely to deliver your
+        selected Photo Mode image files to TikTok. We may disclose information only if required by applicable law.
+      </p>
+
+      <h2>5. Data Retention, Deletion &amp; Revoking Access</h2>
+      <p>You remain in full control of your data at all times:</p>
+      <ul>
+        <li>
+          <strong>Revoke TikTok Access Anytime:</strong> Open the TikTok app or website &rarr; <em>Settings and privacy</em>
+          &rarr; <em>Security and permissions</em> &rarr; <em>Apps and services permissions</em> &rarr; select
+          <strong>AKI YAMA Studio</strong> &rarr; tap <strong>Remove access</strong>.
+        </li>
+        <li>
+          <strong>Delete Local Data Immediately:</strong> Remove your local configuration file (<code>config/accounts.local.json</code>)
+          and local database (<code>data/akiyama_marketing.db</code>) on your computer at any time.
+        </li>
+        <li>
+          <strong>Request Immediate Removal of Staged Media:</strong> Email
+          <a href="mailto:support@akiyama.store">support@akiyama.store</a> with your username or publish date and we will
+          delete any staged image files from <code>media.akiyama.store</code> within 48 hours.
+        </li>
+      </ul>
+
+      <h2>6. Your Privacy Rights</h2>
+      <p>
+        Depending on your jurisdiction (including California/CCPA and EEA/UK GDPR), you have the right to access, correct,
+        export, or delete personal information we hold about you, and the right to withdraw consent at any time without
+        discrimination. To exercise any right, email <a href="mailto:support@akiyama.store">support@akiyama.store</a>.
+      </p>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        AKI YAMA Studio is not intended for children under the age of 13 (or the minimum age required to hold a TikTok
+        account in your jurisdiction). We do not knowingly collect personal information from children.
+      </p>
+
+      <h2>8. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy periodically to reflect software improvements or legal requirements. Updates will
+        be posted at this URL (<code>https://media.akiyama.store/studio/privacy.html</code>) with a revised "Last Updated" date.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy or our data practices, please contact:<br />
+        <strong>AKI YAMA Studio Privacy Team</strong><br />
+        Website: <a href="https://media.akiyama.store/studio/">https://media.akiyama.store/studio/</a><br />
+        Email: <a href="mailto:support@akiyama.store">support@akiyama.store</a>
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 AKI YAMA Studio. <a href="./">Desktop App</a> &middot; <a href="./terms.html">Terms of Service</a>
+  </footer>
+</body>
+</html>
